@@ -1,0 +1,34 @@
+name: AMSTS v4 GitHub CPU for MILP comparison
+on:
+  workflow_dispatch:
+  push:
+    branches: [experiment/amsts-milp-github-cpu]
+    paths: [.github/workflows/amsts-milp-github-cpu.yml]
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: windows-2022
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        fleet: [1, 2]
+        customers: [6, 10, 12, 20]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /experiments/tables678_irace_v4/full_20261123/bundle/
+            /scripts/measure_amsts_milp_cpu.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python scripts/measure_amsts_milp_cpu.py ${{ matrix.customers }} ${{ matrix.fleet }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cpu-n${{ matrix.customers }}-fleet${{ matrix.fleet }}
+          path: cpu-results.json
+          if-no-files-found: error

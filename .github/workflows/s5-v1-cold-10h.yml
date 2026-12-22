@@ -15,12 +15,12 @@ on:
       parallel:
         description: Max simultaneous licensed workers
         type: choice
-        options: ['1','2','4','8','12','16','24','32','40']
-        default: '1'
+        options: ['1','2','4','8','12','16','20']
+        default: '20'
 permissions:
   contents: read
 concurrency:
-  group: s5-v1-cold-10h-${{ github.event_name }}
+  group: s5-v1-cold-10h
   cancel-in-progress: false
 jobs:
   plan:
@@ -56,7 +56,7 @@ jobs:
     timeout-minutes: 660
     strategy:
       fail-fast: false
-      max-parallel: ${{ fromJSON(inputs.parallel || '1') }}
+      max-parallel: ${{ fromJSON(inputs.parallel || '20') >= 1 && fromJSON(inputs.parallel || '20') <= 20 && fromJSON(inputs.parallel || '20') || 20 }}
       matrix:
         case: ${{ fromJSON(needs.plan.outputs.cases) }}
     env:

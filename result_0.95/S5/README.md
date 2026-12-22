@@ -19,3 +19,9 @@ Lưu protocol.json, cplex.log, result.json, state.json và incumbent.json nếu 
 Push lên codex/s5-v1-cold chỉ chạy kiểm tra dữ liệu bằng GitHub-hosted runner. Cold V1 bị bỏ qua có chủ đích. Sau khi workflow có trên nhánh mặc định và đã có runner Linux cô lập với nhãn cplex-221, dùng Run workflow. Số job song song là giới hạn, không tạo thêm runner. Với repo công khai, nên dùng một repo riêng tư hoặc runner tạm thời dành riêng cho mã tin cậy. Không gửi giấy phép, CPLEX runtime hay token qua artifact.
 
 Nguồn đối chiếu là run 46258125331 trong Tu_paper_HueRepo (AMSTS) và 49106483615 trong TD-PVRPD-MT (MILP). Mã V1 dùng commit 7091667fea90b4719937ca6950f692a1a52e55a1. Thí nghiệm S5 không dùng các nghiệm và giới hạn cũ. Tất cả các lần bắt đầu lại đều chạy từ đầu. Chỉ chạy lại các job lỗi hạ tầng, giữ kết quả hợp lệ kể cả khi hết thời gian mà không tìm thấy incumbent.
+
+## GitHub-hosted 5h + 5h
+
+Workflow s5-v1-hosted.yml chạy khi cập nhật V1/start-hosted.txt trên nhánh codex/s5-v1-cold. CPLEX 22.2, mỗi job dùng một luồng và giới hạn bộ nhớ 10 GB. Tối đa 20 job giải song song. Phase 1 chạy cả 96 cấu hình từ đầu với seed 42, giới hạn 18.000 giây. Sau khi tất cả kết thúc, chỉ ca hết giờ có nghiệm hợp lệ được chuyển sang Phase 2. Phase 2 dùng seed 43, nhận tuyến của chính ca đó qua MIP start, tạo cây mới và chạy tối đa 18.000 giây. Hai lượt độc lập có tổng ngân sách tối đa 10 giờ. Không sử dụng nghiệm heuristic bên ngoài.
+
+Artifact p1-* và p2-* lưu kết quả, log và thông số. s5-summary lưu UB nhỏ nhất, LB lớn nhất, phase cho nghiệm tốt nhất và thời gian giải cộng dồn. Kiểm tra mục review trước khi lập bảng. Ca thiếu kết quả hoặc lỗi cần kiểm tra riêng.

@@ -1,0 +1,123 @@
+name: S8 V1 warm 5h - 9 paired cases
+on:
+  push:
+    branches: ['codex/s5-v1-cold']
+    paths: ['result_0.95/S5/V1/start-s8.txt']
+permissions:
+  contents: read
+concurrency:
+  group: s8-warm-095
+  cancel-in-progress: false
+env:
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    outputs:
+      cases: ${{ steps.inputs.outputs.cases }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /result_0.95/S5/V1/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - id: inputs
+        run: |
+          python result_0.95/S5/V1/validate.py
+          cases=$(python result_0.95/S5/V1/s8.py plan)
+          echo "cases=$cases" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: huetran1611/TD-PVRPD-MT
+          ref: 16b9535b5404d105ca0c87bf1e78d68fbe2804ad
+          persist-credentials: false
+          path: setup
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /.github/scripts/prepare-cplex-linux.sh
+      - name: Verify CPLEX on 1001 binary variables
+        env:
+          CPLEX_STUDIO_KEY: ${{ secrets.CPLEX_STUDIO_KEY }}
+          CPLEX_STUDIO_KEY_SERVER: https://scx-cos.docloud.ibm.com/cos/query/v1/apikeys
+        run: bash setup/.github/scripts/prepare-cplex-linux.sh "$RUNNER_TEMP/cplex-runtime.tar.gz"
+      - uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/cplex-runtime.tar.gz
+          key: s8-cplex222-${{ github.run_id }}
+  warm:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    strategy:
+      max-parallel: 20
+      fail-fast: false
+      matrix:
+        case: ${{ fromJSON(needs.plan.outputs.cases) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /result_0.95/S5/V1/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/cplex-runtime.tar.gz
+          key: s8-cplex222-${{ github.run_id }}
+          fail-on-cache-miss: true
+      - name: Run V1 with AMSTS S0
+        env:
+          CPLEX_STUDIO_KEY: ${{ secrets.CPLEX_STUDIO_KEY }}
+          CPLEX_STUDIO_KEY_SERVER: https://scx-cos.docloud.ibm.com/cos/query/v1/apikeys
+          CASE_ID: ${{ matrix.case }}
+        run: |
+          set -euo pipefail
+          mkdir output
+          cd output
+          tar -xzf "$RUNNER_TEMP/cplex-runtime.tar.gz" -C "$RUNNER_TEMP"
+          export PYTHONPATH="$RUNNER_TEMP/python"
+          export CPLEX_STUDIO_DIR222="$RUNNER_TEMP/studio"
+          if [[ -z "$CPLEX_STUDIO_KEY" ]]; then unset CPLEX_STUDIO_KEY; fi
+          group=/sys/fs/cgroup/s5
+          sudo mkdir "$group"
+          echo 10000000000 | sudo tee "$group/memory.max"
+          echo 0 | sudo tee "$group/memory.swap.max"
+          echo "$$" | sudo tee "$group/cgroup.procs"
+          exec python -u "$GITHUB_WORKSPACE/result_0.95/S5/V1/s8.py" "$CASE_ID"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: warm-${{ matrix.case }}
+          overwrite: true
+          path: |
+            output/*.json
+            output/cplex.log
+          if-no-files-found: error
+  summary:
+    needs: [plan, warm]
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /result_0.95/S5/V1/
+      - uses: actions/download-artifact@v4
+        with:
+          path: raw
+          pattern: warm-*
+      - id: read
+        run: python3 result_0.95/S5/V1/s8.py collect
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s8-summary
+          path: S8.csv
+          overwrite: true

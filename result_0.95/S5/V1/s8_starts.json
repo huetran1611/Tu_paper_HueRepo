@@ -1,0 +1,945 @@
+{
+  "20.10.3-2": {
+    "case": "20.10.3-2",
+    "seed": 42,
+    "S0": 2707.853157062001,
+    "routes": {
+      "truck": [
+        [
+          [
+            0,
+            14,
+            18,
+            15,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            17,
+            12,
+            5,
+            0
+          ]
+        ]
+      ],
+      "drone": [
+        [
+          [
+            0,
+            10,
+            16,
+            3,
+            6,
+            2,
+            8,
+            20,
+            0
+          ],
+          [
+            0,
+            4,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            7,
+            19,
+            13,
+            0
+          ],
+          [
+            0,
+            9,
+            0
+          ],
+          [
+            0,
+            11,
+            0
+          ]
+        ]
+      ]
+    },
+    "amsts_best": 1799.187850312972,
+    "cold_lb": 1064.8074485672416,
+    "cold_s": 18000.012538909912,
+    "cold_run": "51000760649",
+    "solver_sha256": "42557ddea9b51fb994a751ce59c9beaa40b08fa7fe07951a9d92ac24974ae398",
+    "amsts_sha256": "5612571e9bed83c03139cba5a01c4af40db78ea00fe46e0d0e31d0f9e1f09c25",
+    "input_sha256": "8eb853799560e892619201cdeb54d66285a048549ce388cd6d9d7dd65fa6e131",
+    "config_sha256": "68f52e357bc99e0e7520e6967fe02a80a763896abe923747a936693a4a6c3f20",
+    "args": [
+      "./s0",
+      "20.10.3.txt",
+      "--seed=42",
+      "--attempts=1",
+      "--segment-iters=20",
+      "--trucks=2",
+      "--drones=2",
+      "--truck-vmax-file=20.10.3.vmax_ij.txt",
+      "--truck-theta-file=20.10.3.theta_ijl.txt",
+      "--cseg=1",
+      "--T0=0.02",
+      "--alpha=0.02",
+      "--rho=0.02",
+      "--kappa=1",
+      "--tau-v=0.005",
+      "--r-destroy=0.1",
+      "--c-tabu=2.5",
+      "--h-mode=1",
+      "--gamma1=1.0",
+      "--gamma2=0.45",
+      "--gamma3=0.4",
+      "--gamma4=0.35",
+      "--eta=1.0",
+      "--h-div=2",
+      "--truck-capacity=40",
+      "--drone-capacity=2.27"
+    ]
+  },
+  "20.10.4-1": {
+    "case": "20.10.4-1",
+    "seed": 42,
+    "S0": 5427.533647915639,
+    "routes": {
+      "truck": [
+        [
+          [
+            0,
+            9,
+            14,
+            2,
+            1,
+            5,
+            16,
+            0
+          ],
+          [
+            0,
+            15,
+            0
+          ]
+        ]
+      ],
+      "drone": [
+        [
+          [
+            0,
+            13,
+            7,
+            6,
+            11,
+            3,
+            18,
+            0
+          ],
+          [
+            0,
+            12,
+            17,
+            4,
+            10,
+            0
+          ],
+          [
+            0,
+            8,
+            20,
+            19,
+            0
+          ]
+        ]
+      ]
+    },
+    "amsts_best": 3208.882813686826,
+    "cold_lb": 2369.6924455047265,
+    "cold_s": 18000.016735076904,
+    "cold_run": "51000760649",
+    "solver_sha256": "42557ddea9b51fb994a751ce59c9beaa40b08fa7fe07951a9d92ac24974ae398",
+    "amsts_sha256": "5612571e9bed83c03139cba5a01c4af40db78ea00fe46e0d0e31d0f9e1f09c25",
+    "input_sha256": "8eb853799560e892619201cdeb54d66285a048549ce388cd6d9d7dd65fa6e131",
+    "config_sha256": "68f52e357bc99e0e7520e6967fe02a80a763896abe923747a936693a4a6c3f20",
+    "args": [
+      "./s0",
+      "20.10.4.txt",
+      "--seed=42",
+      "--attempts=1",
+      "--segment-iters=20",
+      "--trucks=1",
+      "--drones=1",
+      "--truck-vmax-file=20.10.4.vmax_ij.txt",
+      "--truck-theta-file=20.10.4.theta_ijl.txt",
+      "--cseg=1",
+      "--T0=0.02",
+      "--alpha=0.02",
+      "--rho=0.02",
+      "--kappa=1",
+      "--tau-v=0.005",
+      "--r-destroy=0.1",
+      "--c-tabu=2.5",
+      "--h-mode=1",
+      "--gamma1=1.0",
+      "--gamma2=0.45",
+      "--gamma3=0.4",
+      "--gamma4=0.35",
+      "--eta=1.0",
+      "--h-div=2",
+      "--truck-capacity=40",
+      "--drone-capacity=2.27"
+    ]
+  },
+  "20.20.1-1": {
+    "case": "20.20.1-1",
+    "seed": 42,
+    "S0": 10214.540637356997,
+    "routes": {
+      "truck": [
+        [
+          [
+            0,
+            9,
+            7,
+            0
+          ],
+          [
+            0,
+            16,
+            0
+          ],
+          [
+            0,
+            8,
+            0
+          ]
+        ]
+      ],
+      "drone": [
+        [
+          [
+            0,
+            12,
+            15,
+            18,
+            13,
+            1,
+            0
+          ],
+          [
+            0,
+            10,
+            20,
+            0
+          ],
+          [
+            0,
+            3,
+            11,
+            6,
+            17,
+            0
+          ],
+          [
+            0,
+            2,
+            14,
+            5,
+            0
+          ],
+          [
+            0,
+            19,
+            4,
+            0
+          ]
+        ]
+      ]
+    },
+    "amsts_best": 7439.944028918172,
+    "cold_lb": 3702.3552421369523,
+    "cold_s": 18000.02442216873,
+    "cold_run": "51000760649",
+    "solver_sha256": "42557ddea9b51fb994a751ce59c9beaa40b08fa7fe07951a9d92ac24974ae398",
+    "amsts_sha256": "5612571e9bed83c03139cba5a01c4af40db78ea00fe46e0d0e31d0f9e1f09c25",
+    "input_sha256": "8eb853799560e892619201cdeb54d66285a048549ce388cd6d9d7dd65fa6e131",
+    "config_sha256": "68f52e357bc99e0e7520e6967fe02a80a763896abe923747a936693a4a6c3f20",
+    "args": [
+      "./s0",
+      "20.20.1.txt",
+      "--seed=42",
+      "--attempts=1",
+      "--segment-iters=20",
+      "--trucks=1",
+      "--drones=1",
+      "--truck-vmax-file=20.20.1.vmax_ij.txt",
+      "--truck-theta-file=20.20.1.theta_ijl.txt",
+      "--cseg=1",
+      "--T0=0.02",
+      "--alpha=0.02",
+      "--rho=0.02",
+      "--kappa=1",
+      "--tau-v=0.005",
+      "--r-destroy=0.1",
+      "--c-tabu=2.5",
+      "--h-mode=1",
+      "--gamma1=1.0",
+      "--gamma2=0.45",
+      "--gamma3=0.4",
+      "--gamma4=0.35",
+      "--eta=1.0",
+      "--h-div=2",
+      "--truck-capacity=40",
+      "--drone-capacity=2.27"
+    ]
+  },
+  "20.20.1-2": {
+    "case": "20.20.1-2",
+    "seed": 42,
+    "S0": 8072.941877485572,
+    "routes": {
+      "truck": [
+        [
+          [
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            16,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            13,
+            0
+          ]
+        ]
+      ],
+      "drone": [
+        [
+          [
+            0,
+            6,
+            11,
+            4,
+            0
+          ],
+          [
+            0,
+            20,
+            0
+          ],
+          [
+            0,
+            14,
+            12,
+            15,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            9,
+            7,
+            1,
+            17,
+            0
+          ],
+          [
+            0,
+            5,
+            18,
+            8,
+            0
+          ],
+          [
+            0,
+            3,
+            19,
+            0
+          ]
+        ]
+      ]
+    },
+    "amsts_best": 3509.328319199625,
+    "cold_lb": 2136.2149831901447,
+    "cold_s": 18000.050781965256,
+    "cold_run": "51000760649",
+    "solver_sha256": "42557ddea9b51fb994a751ce59c9beaa40b08fa7fe07951a9d92ac24974ae398",
+    "amsts_sha256": "5612571e9bed83c03139cba5a01c4af40db78ea00fe46e0d0e31d0f9e1f09c25",
+    "input_sha256": "8eb853799560e892619201cdeb54d66285a048549ce388cd6d9d7dd65fa6e131",
+    "config_sha256": "68f52e357bc99e0e7520e6967fe02a80a763896abe923747a936693a4a6c3f20",
+    "args": [
+      "./s0",
+      "20.20.1.txt",
+      "--seed=42",
+      "--attempts=1",
+      "--segment-iters=20",
+      "--trucks=2",
+      "--drones=2",
+      "--truck-vmax-file=20.20.1.vmax_ij.txt",
+      "--truck-theta-file=20.20.1.theta_ijl.txt",
+      "--cseg=1",
+      "--T0=0.02",
+      "--alpha=0.02",
+      "--rho=0.02",
+      "--kappa=1",
+      "--tau-v=0.005",
+      "--r-destroy=0.1",
+      "--c-tabu=2.5",
+      "--h-mode=1",
+      "--gamma1=1.0",
+      "--gamma2=0.45",
+      "--gamma3=0.4",
+      "--gamma4=0.35",
+      "--eta=1.0",
+      "--h-div=2",
+      "--truck-capacity=40",
+      "--drone-capacity=2.27"
+    ]
+  },
+  "20.20.2-1": {
+    "case": "20.20.2-1",
+    "seed": 42,
+    "S0": 9170.750615540544,
+    "routes": {
+      "truck": [
+        [
+          [
+            0,
+            10,
+            15,
+            0
+          ],
+          [
+            0,
+            9,
+            0
+          ],
+          [
+            0,
+            3,
+            0
+          ]
+        ]
+      ],
+      "drone": [
+        [
+          [
+            0,
+            11,
+            6,
+            0
+          ],
+          [
+            0,
+            13,
+            4,
+            19,
+            2,
+            1,
+            5,
+            0
+          ],
+          [
+            0,
+            14,
+            7,
+            18,
+            0
+          ],
+          [
+            0,
+            16,
+            0
+          ],
+          [
+            0,
+            8,
+            17,
+            20,
+            12,
+            0
+          ]
+        ]
+      ]
+    },
+    "amsts_best": 6089.624236632028,
+    "cold_lb": 3507.8056751749373,
+    "cold_s": 18000.032308101654,
+    "cold_run": "51000760649",
+    "solver_sha256": "42557ddea9b51fb994a751ce59c9beaa40b08fa7fe07951a9d92ac24974ae398",
+    "amsts_sha256": "5612571e9bed83c03139cba5a01c4af40db78ea00fe46e0d0e31d0f9e1f09c25",
+    "input_sha256": "8eb853799560e892619201cdeb54d66285a048549ce388cd6d9d7dd65fa6e131",
+    "config_sha256": "68f52e357bc99e0e7520e6967fe02a80a763896abe923747a936693a4a6c3f20",
+    "args": [
+      "./s0",
+      "20.20.2.txt",
+      "--seed=42",
+      "--attempts=1",
+      "--segment-iters=20",
+      "--trucks=1",
+      "--drones=1",
+      "--truck-vmax-file=20.20.2.vmax_ij.txt",
+      "--truck-theta-file=20.20.2.theta_ijl.txt",
+      "--cseg=1",
+      "--T0=0.02",
+      "--alpha=0.02",
+      "--rho=0.02",
+      "--kappa=1",
+      "--tau-v=0.005",
+      "--r-destroy=0.1",
+      "--c-tabu=2.5",
+      "--h-mode=1",
+      "--gamma1=1.0",
+      "--gamma2=0.45",
+      "--gamma3=0.4",
+      "--gamma4=0.35",
+      "--eta=1.0",
+      "--h-div=2",
+      "--truck-capacity=40",
+      "--drone-capacity=2.27"
+    ]
+  },
+  "20.20.3-1": {
+    "case": "20.20.3-1",
+    "seed": 42,
+    "S0": 10610.98392027793,
+    "routes": {
+      "truck": [
+        [
+          [
+            0,
+            9,
+            18,
+            0
+          ],
+          [
+            0,
+            16,
+            0
+          ],
+          [
+            0,
+            14,
+            0
+          ]
+        ]
+      ],
+      "drone": [
+        [
+          [
+            0,
+            12,
+            1,
+            6,
+            19,
+            15,
+            5,
+            0
+          ],
+          [
+            0,
+            17,
+            11,
+            2,
+            20,
+            0
+          ],
+          [
+            0,
+            4,
+            10,
+            0
+          ],
+          [
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            7,
+            13,
+            0
+          ],
+          [
+            0,
+            8,
+            0
+          ]
+        ]
+      ]
+    },
+    "amsts_best": 6736.141568582819,
+    "cold_lb": 3657.7772625473835,
+    "cold_s": 18000.024729013443,
+    "cold_run": "51000760649",
+    "solver_sha256": "42557ddea9b51fb994a751ce59c9beaa40b08fa7fe07951a9d92ac24974ae398",
+    "amsts_sha256": "5612571e9bed83c03139cba5a01c4af40db78ea00fe46e0d0e31d0f9e1f09c25",
+    "input_sha256": "8eb853799560e892619201cdeb54d66285a048549ce388cd6d9d7dd65fa6e131",
+    "config_sha256": "68f52e357bc99e0e7520e6967fe02a80a763896abe923747a936693a4a6c3f20",
+    "args": [
+      "./s0",
+      "20.20.3.txt",
+      "--seed=42",
+      "--attempts=1",
+      "--segment-iters=20",
+      "--trucks=1",
+      "--drones=1",
+      "--truck-vmax-file=20.20.3.vmax_ij.txt",
+      "--truck-theta-file=20.20.3.theta_ijl.txt",
+      "--cseg=1",
+      "--T0=0.02",
+      "--alpha=0.02",
+      "--rho=0.02",
+      "--kappa=1",
+      "--tau-v=0.005",
+      "--r-destroy=0.1",
+      "--c-tabu=2.5",
+      "--h-mode=1",
+      "--gamma1=1.0",
+      "--gamma2=0.45",
+      "--gamma3=0.4",
+      "--gamma4=0.35",
+      "--eta=1.0",
+      "--h-div=2",
+      "--truck-capacity=40",
+      "--drone-capacity=2.27"
+    ]
+  },
+  "20.20.3-2": {
+    "case": "20.20.3-2",
+    "seed": 42,
+    "S0": 8913.590419542565,
+    "routes": {
+      "truck": [
+        [
+          [
+            0,
+            13,
+            0
+          ],
+          [
+            0,
+            9,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            16,
+            20,
+            0
+          ],
+          [
+            0,
+            10,
+            0
+          ]
+        ]
+      ],
+      "drone": [
+        [
+          [
+            0,
+            3,
+            4,
+            0
+          ],
+          [
+            0,
+            11,
+            17,
+            5,
+            18,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            7,
+            19,
+            2,
+            0
+          ],
+          [
+            0,
+            12,
+            1,
+            6,
+            15,
+            14,
+            0
+          ],
+          [
+            0,
+            8,
+            0
+          ]
+        ]
+      ]
+    },
+    "amsts_best": 3515.166811033287,
+    "cold_lb": 1944.9750420762266,
+    "cold_s": 18000.03794813156,
+    "cold_run": "51000760649",
+    "solver_sha256": "42557ddea9b51fb994a751ce59c9beaa40b08fa7fe07951a9d92ac24974ae398",
+    "amsts_sha256": "5612571e9bed83c03139cba5a01c4af40db78ea00fe46e0d0e31d0f9e1f09c25",
+    "input_sha256": "8eb853799560e892619201cdeb54d66285a048549ce388cd6d9d7dd65fa6e131",
+    "config_sha256": "68f52e357bc99e0e7520e6967fe02a80a763896abe923747a936693a4a6c3f20",
+    "args": [
+      "./s0",
+      "20.20.3.txt",
+      "--seed=42",
+      "--attempts=1",
+      "--segment-iters=20",
+      "--trucks=2",
+      "--drones=2",
+      "--truck-vmax-file=20.20.3.vmax_ij.txt",
+      "--truck-theta-file=20.20.3.theta_ijl.txt",
+      "--cseg=1",
+      "--T0=0.02",
+      "--alpha=0.02",
+      "--rho=0.02",
+      "--kappa=1",
+      "--tau-v=0.005",
+      "--r-destroy=0.1",
+      "--c-tabu=2.5",
+      "--h-mode=1",
+      "--gamma1=1.0",
+      "--gamma2=0.45",
+      "--gamma3=0.4",
+      "--gamma4=0.35",
+      "--eta=1.0",
+      "--h-div=2",
+      "--truck-capacity=40",
+      "--drone-capacity=2.27"
+    ]
+  },
+  "20.20.4-2": {
+    "case": "20.20.4-2",
+    "seed": 42,
+    "S0": 6266.437216186683,
+    "routes": {
+      "truck": [
+        [
+          [
+            0,
+            9,
+            18,
+            0
+          ],
+          [
+            0,
+            7,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            4,
+            0
+          ],
+          [
+            0,
+            12,
+            0
+          ]
+        ]
+      ],
+      "drone": [
+        [
+          [
+            0,
+            16,
+            2,
+            14,
+            11,
+            8,
+            0
+          ],
+          [
+            0,
+            17,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            19,
+            13,
+            10,
+            20,
+            0
+          ],
+          [
+            0,
+            6,
+            15,
+            0
+          ],
+          [
+            0,
+            3,
+            5,
+            0
+          ]
+        ]
+      ]
+    },
+    "amsts_best": 3248.060458622916,
+    "cold_lb": 1903.4710992119487,
+    "cold_s": 18000.02503180504,
+    "cold_run": "51000760649",
+    "solver_sha256": "42557ddea9b51fb994a751ce59c9beaa40b08fa7fe07951a9d92ac24974ae398",
+    "amsts_sha256": "5612571e9bed83c03139cba5a01c4af40db78ea00fe46e0d0e31d0f9e1f09c25",
+    "input_sha256": "8eb853799560e892619201cdeb54d66285a048549ce388cd6d9d7dd65fa6e131",
+    "config_sha256": "68f52e357bc99e0e7520e6967fe02a80a763896abe923747a936693a4a6c3f20",
+    "args": [
+      "./s0",
+      "20.20.4.txt",
+      "--seed=42",
+      "--attempts=1",
+      "--segment-iters=20",
+      "--trucks=2",
+      "--drones=2",
+      "--truck-vmax-file=20.20.4.vmax_ij.txt",
+      "--truck-theta-file=20.20.4.theta_ijl.txt",
+      "--cseg=1",
+      "--T0=0.02",
+      "--alpha=0.02",
+      "--rho=0.02",
+      "--kappa=1",
+      "--tau-v=0.005",
+      "--r-destroy=0.1",
+      "--c-tabu=2.5",
+      "--h-mode=1",
+      "--gamma1=1.0",
+      "--gamma2=0.45",
+      "--gamma3=0.4",
+      "--gamma4=0.35",
+      "--eta=1.0",
+      "--h-div=2",
+      "--truck-capacity=40",
+      "--drone-capacity=2.27"
+    ]
+  },
+  "20.5.2-2": {
+    "case": "20.5.2-2",
+    "seed": 42,
+    "S0": 1730.0319297475799,
+    "routes": {
+      "truck": [
+        [
+          [
+            0,
+            13,
+            7,
+            12,
+            19,
+            18,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            17,
+            2,
+            20,
+            0
+          ]
+        ]
+      ],
+      "drone": [
+        [
+          [
+            0,
+            14,
+            16,
+            15,
+            10,
+            0
+          ],
+          [
+            0,
+            9,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            11,
+            5,
+            4,
+            8,
+            0
+          ],
+          [
+            0,
+            6,
+            3,
+            0
+          ]
+        ]
+      ]
+    },
+    "amsts_best": 1199.725552855924,
+    "cold_lb": 889.7493358015083,
+    "cold_s": 18000.046292066574,
+    "cold_run": "51000760649",
+    "solver_sha256": "42557ddea9b51fb994a751ce59c9beaa40b08fa7fe07951a9d92ac24974ae398",
+    "amsts_sha256": "5612571e9bed83c03139cba5a01c4af40db78ea00fe46e0d0e31d0f9e1f09c25",
+    "input_sha256": "8eb853799560e892619201cdeb54d66285a048549ce388cd6d9d7dd65fa6e131",
+    "config_sha256": "68f52e357bc99e0e7520e6967fe02a80a763896abe923747a936693a4a6c3f20",
+    "args": [
+      "./s0",
+      "20.5.2.txt",
+      "--seed=42",
+      "--attempts=1",
+      "--segment-iters=20",
+      "--trucks=2",
+      "--drones=2",
+      "--truck-vmax-file=20.5.2.vmax_ij.txt",
+      "--truck-theta-file=20.5.2.theta_ijl.txt",
+      "--cseg=1",
+      "--T0=0.02",
+      "--alpha=0.02",
+      "--rho=0.02",
+      "--kappa=1",
+      "--tau-v=0.005",
+      "--r-destroy=0.1",
+      "--c-tabu=2.5",
+      "--h-mode=1",
+      "--gamma1=1.0",
+      "--gamma2=0.45",
+      "--gamma3=0.4",
+      "--gamma4=0.35",
+      "--eta=1.0",
+      "--h-div=2",
+      "--truck-capacity=40",
+      "--drone-capacity=2.27"
+    ]
+  }
+}

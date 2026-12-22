@@ -1,0 +1,102 @@
+name: Table VI 095 - 15 fleet substitution warm starts
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/table-vi-095]
+    paths: [table_vi/start.txt]
+
+permissions:
+  contents: read
+concurrency:
+  group: table-vi-095
+  cancel-in-progress: false
+env:
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /table_vi/
+      - id: plan
+        working-directory: table_vi
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 tabubu_TimeDependent_v4.cpp -o solver
+          echo "matrix=$(python3 run.py plan)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vi-kit
+          path: |
+            table_vi/solver
+            table_vi/inputs-*.zip
+            table_vi/starts.json
+            table_vi/parameters.json
+            table_vi/run.py
+          compression-level: 0
+          overwrite: true
+          if-no-files-found: error
+
+  solve:
+    needs: build
+    runs-on: ubuntu-24.04
+    name: ${{ matrix.instance }} / ${{ matrix.fleet }} / ${{ matrix.kg }} kg / seed ${{ matrix.seed }}
+    timeout-minutes: ${{ matrix.timeout }}
+    strategy:
+      fail-fast: false
+      max-parallel: 15
+      matrix: ${{ fromJSON(needs.build.outputs.matrix) }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: vi-kit
+      - name: Run V4 until iteration or wall time limit
+        env:
+          INSTANCE: ${{ matrix.instance }}
+          FLEET: ${{ matrix.fleet }}
+          SEED: ${{ matrix.seed }}
+        run: |
+          chmod +x solver
+          python3 run.py run "$INSTANCE" "$FLEET" "$SEED"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vi-result-${{ matrix.instance }}-${{ matrix.fleet }}-${{ matrix.seed }}
+          path: raw/
+          overwrite: true
+          if-no-files-found: error
+
+  collect:
+    needs: [build, solve]
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: vi-kit
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: vi-result-*
+          path: raw
+          merge-multiple: true
+      - run: python3 run.py collect
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Table-VI-095-15
+          overwrite: true
+          retention-days: 30
+          path: |
+            raw/
+            runs.csv
+            starts.json
+            parameters.json

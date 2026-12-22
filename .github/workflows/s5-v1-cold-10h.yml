@@ -1,0 +1,96 @@
+name: S5 MILP V1 cold 10h
+on:
+  push:
+    branches: ['codex/s5-v1-cold']
+    paths:
+      - '.github/workflows/s5-v1-cold-10h.yml'
+      - 'result_0.95/S5/V1/**'
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: Customer count or all 96 cases
+        type: choice
+        options: ['6','10','12','20','all']
+        default: '6'
+      parallel:
+        description: Max simultaneous licensed workers
+        type: choice
+        options: ['1','2','4','8','12','16','24','32','40']
+        default: '1'
+permissions:
+  contents: read
+concurrency:
+  group: s5-v1-cold-10h-${{ github.event_name }}
+  cancel-in-progress: false
+jobs:
+  plan:
+    name: Validate 48 inputs and 96 cases
+    timeout-minutes: 10
+    runs-on: ubuntu-24.04
+    outputs:
+      cases: ${{ steps.select.outputs.cases }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: result_0.95/S5/V1
+      - run: python3 result_0.95/S5/V1/validate.py
+      - id: select
+        env:
+          BATCH: ${{ inputs.batch || 'all' }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          batch=os.environ['BATCH']
+          keys=json.load(open('result_0.95/S5/V1/cases.json'))
+          cases=[k for k in keys if batch=='all' or k.split('.')[0]==batch]
+          assert len(cases)==len(set(cases))==(96 if batch=='all' else 24)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              print('cases='+json.dumps(cases,separators=(',',':')),file=f)
+          PY
+  cold:
+    if: github.event_name == 'workflow_dispatch'
+    name: Cold V1 ${{ matrix.case }}
+    needs: plan
+    runs-on: [self-hosted, linux, cplex-221]
+    timeout-minutes: 660
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(inputs.parallel || '1') }}
+      matrix:
+        case: ${{ fromJSON(needs.plan.outputs.cases) }}
+    env:
+      CASE_ID: ${{ matrix.case }}
+      TASK: s5-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.case }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: result_0.95/S5/V1
+      - name: One continuous solve, no MIP start
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/$TASK"
+          docker run --pull=never --name "$TASK" --network none --cap-drop ALL \
+            --security-opt no-new-privileges --user "$(id -u):$(id -g)" \
+            --memory=10000000000 --memory-swap=10000000000 --cpus=1 \
+            -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 \
+            -e PYTHONDONTWRITEBYTECODE=1 -e GITHUB_SHA \
+            -v "$GITHUB_WORKSPACE/result_0.95/S5/V1:/model:ro" \
+            -v "$RUNNER_TEMP/$TASK:/out" -w /out \
+            --entrypoint python3 s5-cplex:22.1.1 /model/run.py "$CASE_ID"
+      - name: Record container state
+        if: always()
+        run: |
+          docker inspect -f '{{json .State}}' "$TASK" > "$RUNNER_TEMP/$TASK/state.json"
+          docker rm -f "$TASK"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ env.TASK }}
+          if-no-files-found: error
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/${{ env.TASK }}/*.json
+            ${{ runner.temp }}/${{ env.TASK }}/*.log

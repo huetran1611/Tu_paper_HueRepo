@@ -1,0 +1,26 @@
+{
+  "technician": {
+    "horizon_extend_sec": 3600,
+    "M_t (kg)": 40,
+    "slot_seconds": 3600
+  },
+  "drone": {
+    "capacity_kg": 2.27,
+    "energy_capacity_j": 7200000,
+    "speed": {
+      "fly_m_per_s": 31.2928,
+      "take_off_m_per_s": 15.6464,
+      "landing_m_per_s": 7.8232
+    },
+    "flight_height_m": 50,
+    "power_model": {
+      "type": "linear_weight_dependent",
+      "formula": "power_w = beta * current_weight_kg + gamma",
+      "beta": 24.2,
+      "gamma": 1329
+    }
+  },
+  "cold_chain": {
+    "Wi_max_default": 3600
+  }
+}

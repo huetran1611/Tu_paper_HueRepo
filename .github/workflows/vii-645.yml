@@ -1,0 +1,53 @@
+name: Hanoi VII - 645 warm starts
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/table-vii-645]
+    paths: [table_vii_more/start.txt]
+permissions:
+  contents: read
+concurrency:
+  group: hanoi-vii-645
+  cancel-in-progress: false
+jobs:
+  prepare:
+    uses: ./.github/workflows/vii-645-prepare.yml
+  batch1:
+    needs: prepare
+    uses: ./.github/workflows/vii-645-batch.yml
+    with:
+      part: 1
+      trials: ${{ needs.prepare.outputs.part1 }}
+  batch2:
+    needs: [prepare, batch1]
+    uses: ./.github/workflows/vii-645-batch.yml
+    with:
+      part: 2
+      trials: ${{ needs.prepare.outputs.part2 }}
+  batch3:
+    needs: [prepare, batch2]
+    uses: ./.github/workflows/vii-645-batch.yml
+    with:
+      part: 3
+      trials: ${{ needs.prepare.outputs.part3 }}
+  collect:
+    needs: batch3
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: vii-645-kit
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: vii-645-result-*
+          merge-multiple: true
+          path: raw
+      - run: python3 batches.py collect
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Hanoi-VII-645
+          if-no-files-found: error
+          path: |
+            raw/
+            *.csv
+            tasks.json

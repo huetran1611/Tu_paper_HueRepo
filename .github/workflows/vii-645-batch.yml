@@ -1,0 +1,42 @@
+name: Hanoi VII - 215 single-process jobs
+on:
+  workflow_call:
+    inputs:
+      part:
+        type: number
+        required: true
+      trials:
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  solve:
+    name: Batch ${{ inputs.part }} / ${{ matrix.key }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      max-parallel: 40
+      matrix: ${{ fromJSON(inputs.trials) }}
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: vii-645-kit
+      - uses: actions/download-artifact@v4
+        with:
+          name: vii-645-data-${{ matrix.instance }}
+      - name: Optimize once for 3000 iterations, then replay sequentially
+        env:
+          KEY: ${{ matrix.key }}
+        run: |
+          chmod +x solver
+          python3 run.py run "$KEY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vii-645-result-${{ matrix.key }}
+          path: raw/
+          if-no-files-found: error

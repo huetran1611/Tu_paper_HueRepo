@@ -1,0 +1,74 @@
+name: Hanoi VII - prepare solver and profiles
+on:
+  workflow_call:
+    outputs:
+      part1:
+        value: ${{ jobs.build.outputs.part1 }}
+      part2:
+        value: ${{ jobs.build.outputs.part2 }}
+      part3:
+        value: ${{ jobs.build.outputs.part3 }}
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    outputs:
+      instances: ${{ steps.plan.outputs.instances }}
+      part1: ${{ steps.plan.outputs.part1 }}
+      part2: ${{ steps.plan.outputs.part2 }}
+      part3: ${{ steps.plan.outputs.part3 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /table_vii/*.cpp
+            /table_vii/run.py
+            /table_vii_more/
+      - id: plan
+        run: |
+          g++ -std=c++20 -O3 table_vii/events.cpp -o solver
+          cp table_vii/run.py table_vii_more/{tasks.json,previous.csv.gz,batches.py} .
+          python3 batches.py matrices >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vii-645-kit
+          path: |
+            solver
+            run.py
+            tasks.json
+            previous.csv.gz
+            batches.py
+  profiles:
+    needs: build
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      max-parallel: 40
+      matrix:
+        instance: ${{ fromJSON(needs.build.outputs.instances) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data_0.95/Hanoi/
+            /scripts/hanoi_*.py
+            /scripts/requirements-hanoi-p2-pilot.txt
+            /table_vii_more/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install -r scripts/requirements-hanoi-p2-pilot.txt
+      - env:
+          INSTANCE: ${{ matrix.instance }}
+          OPENBLAS_NUM_THREADS: '1'
+        run: python3 table_vii_more/prepare.py "$INSTANCE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vii-645-data-${{ matrix.instance }}
+          path: ${{ matrix.instance }}.zip
+          compression-level: 0

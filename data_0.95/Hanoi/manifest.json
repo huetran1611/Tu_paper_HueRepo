@@ -1,0 +1,217 @@
+{
+  "synthetic_data": true,
+  "instances": [
+    "set_03",
+    "set_05",
+    "set_07",
+    "set_08",
+    "set_09",
+    "set_11",
+    "set_12",
+    "set_14",
+    "set_15",
+    "set_16",
+    "set_17",
+    "set_19",
+    "set_20",
+    "set_21",
+    "set_23",
+    "set_25",
+    "set_27",
+    "set_30",
+    "set_32",
+    "set_33"
+  ],
+  "dates": [
+    "2026-09-07",
+    "2026-09-14",
+    "2026-09-21",
+    "2026-09-28",
+    "2026-09-05",
+    "2026-09-12",
+    "2026-09-19",
+    "2026-09-26",
+    "2026-09-06",
+    "2026-09-13",
+    "2026-09-20",
+    "2026-09-27"
+  ],
+  "hours": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "input_hashes": {
+    "set_03": {
+      "instance.txt": "ad5a832f07330c84dc56f1dc2a8b161ec3cab8af0d55a0e78a07152c6c9e4bf6",
+      "truck_distance_m.txt": "22ca6280031866a5e0898ae1258453ff42c3038a5680dfa067d21acbfd22470e",
+      "drone_distance_m.txt": "8be7748cecf96e3ba1c2c5102cdeddc0dc960fdf6a5c098827a1e7ab375cf4e2"
+    },
+    "set_05": {
+      "instance.txt": "0052a19ccbb87137269773c06fb90f706fd7e52565f47988b7abd4798e5cc866",
+      "truck_distance_m.txt": "0d33162d5ef6d8ba55e08e4bc963f4144be01ac8605e3c9db1dadac33ea159a1",
+      "drone_distance_m.txt": "e5968d16a9a24f636b09d2b22af760b2c8858efc9e609153c840d67293378764"
+    },
+    "set_07": {
+      "instance.txt": "a2a05943ca2632e0111f12eb9b3c3eeedef562778ec86a4b38b305e9ff586004",
+      "truck_distance_m.txt": "d970ef4001fe49e62ee803d0ddb29fe59d1746a49691305fbcd20226bd3287ff",
+      "drone_distance_m.txt": "1b986de80dd71a7ad76fe6e5b749d13b2c5e6646da017735ec3bdc27d79ff777"
+    },
+    "set_08": {
+      "instance.txt": "5765e9c79d70ca6eeb9774d2685e2011a76f9e51367afef813f744cc511ae657",
+      "truck_distance_m.txt": "513deb3c71a0e8c10f6f2397a94dcacea3e17f666d7cb4e357dc63102949f786",
+      "drone_distance_m.txt": "65f6decdc37ffb11a70c7fd209c6ebf9130c386eee77498f5b7aeaf9d2a6c453"
+    },
+    "set_09": {
+      "instance.txt": "2fa42b2301a4841cf8a355e7baabb5b5e2e3f27368827fb96ec5248df3d85ccb",
+      "truck_distance_m.txt": "5f3f844572b20722eb02a67879c1639ede052ca2c349f56720e55b69446cc02d",
+      "drone_distance_m.txt": "67cf53ab9ea40fc7ac066aa7e1292d32420e0b501baec3abc8799376ed9e8626"
+    },
+    "set_11": {
+      "instance.txt": "dc7e0ec5845ddaac0cd478440c8e22aa2b0e51bd62bcbee21aacdea2deb034be",
+      "truck_distance_m.txt": "5539e58a3b431c7204eabf65223f58d46d3c79cd381c083ffab500a18097012a",
+      "drone_distance_m.txt": "f91872bccd8582cc92a1ce01812a00d50cf76e3bfd886bd0f546e8d65a88e7e2"
+    },
+    "set_12": {
+      "instance.txt": "42e757365baf01b5d0dcaf8f1f75bf47cb1e64b19d36ba94a5a94930ed0c915b",
+      "truck_distance_m.txt": "9052a61371d8c4781520456bc0a17893ce0075617b1de5a26570baa906fc75a1",
+      "drone_distance_m.txt": "4e9f87d344740ee6bd758d3554c26df03401f2ea67348ee1f443f412607ebd5d"
+    },
+    "set_14": {
+      "instance.txt": "5b9d2f6cd5c1e0a1500e159b3bf632a882f12ce9404c0bb238b8d9bd35299488",
+      "truck_distance_m.txt": "1f37a96bfdeb20510f6f9059a15afcc09a4533aecf9c4e119645a1c8351db50f",
+      "drone_distance_m.txt": "ae9c2a2f70a6b4ddc528defa159b2209100152fa5c92f6f403bef81bed9763d6"
+    },
+    "set_15": {
+      "instance.txt": "00d56614ef1ad376ac7ae837636456f656fe6d42b671d884efee9067ee53ea21",
+      "truck_distance_m.txt": "97f8a6911842898ed72ab7f3962d374dea9571192f7ee99d228bb1ede84e1601",
+      "drone_distance_m.txt": "1aad9a4e9a5ab5412b29ba40432ea89479d48a4fec2785b6af53b073bfc469a7"
+    },
+    "set_16": {
+      "instance.txt": "9b4a14b2b9a8c5a52032c1218d3cd9be52890fbdd031e9bdfadaf81e7e2b43de",
+      "truck_distance_m.txt": "80f19cadfe43740b4d97a7fb7c5da06b4e8b63c24dedbe67106481b975aa08f7",
+      "drone_distance_m.txt": "c6c30bdcc1f7ca8e082496f47f20dd2f860421b238875ddfb086875da5f60833"
+    },
+    "set_17": {
+      "instance.txt": "f9a72345939c2350b07f0df5d2bf14c2bf7a36fa836ce982fa86a4a47c56f4ab",
+      "truck_distance_m.txt": "332ef99836f934196f7b081dfa81f53a81fdda9b90ff3d3e811f5a38b7bb6ff8",
+      "drone_distance_m.txt": "ed64e3042aa01cc048a4c229e0c98216b79e142b2e1e662c4ac1dad67b0517b3"
+    },
+    "set_19": {
+      "instance.txt": "a7a293a25ad65d7966ac6a605558e74b887033a1951c6759a8fd522ebe3d3353",
+      "truck_distance_m.txt": "67f97a7d49df416dd4c3ebe5a61df732ae3ced650cb9fe41999082a6d35956de",
+      "drone_distance_m.txt": "30291320ff64da8a0de470236268c351098ac398426cb6aa0666ea7cb9f4f9d6"
+    },
+    "set_20": {
+      "instance.txt": "65d77b11ae53a8d1a9f2bb979bfa9452139efa4402337a6cffa7ae5ffc8da07b",
+      "truck_distance_m.txt": "ba0a21c1a35ff8ba67ffbc0521246475e487c03d4f5a192392f9b3b3a589ad2f",
+      "drone_distance_m.txt": "0c0b11843a2bff5dcf3e4da9eb58712d39cbdd09eaea3ed59115339492bc869f"
+    },
+    "set_21": {
+      "instance.txt": "59e6e2d06da17c9692f363bdeea01767a19cac19e8a603a184da684b191519ef",
+      "truck_distance_m.txt": "3f3dccb8e74ff5262ea4f4f120fada0c675a6701575425781f94931e3993296e",
+      "drone_distance_m.txt": "41846ce6e866c11bdedf91faadf1a6dc8e342a526f8ec40680b3c278f616a4de"
+    },
+    "set_23": {
+      "instance.txt": "351eccd73cc6036594e21c724ad645d428736298e82727769f1bbb6eba298232",
+      "truck_distance_m.txt": "4453ecf0c3a9b0360a9274a25d3f10577e7a9daac97cb75cfa8b624878f80179",
+      "drone_distance_m.txt": "1a718f591b5753398b4a1531ef1151ecc0eabcd36a2e2da28852e89b95096960"
+    },
+    "set_25": {
+      "instance.txt": "a62c4b5179cdec883b14d50d79890c05f209d6f40b7d075bea85a168d3e61a02",
+      "truck_distance_m.txt": "18cd6d72c9f7ccbaedf8178f46f42e24c1134826d27eecf30646d93493c0dc78",
+      "drone_distance_m.txt": "966a11d302d968ac9d645ffe7b4dc1469b030ac22af97dc948fd04a19354e903"
+    },
+    "set_27": {
+      "instance.txt": "5a5454101b5c4fdc3e92fb58bb9858f62f0897f5d5ba1e6491f102b9e3e265a7",
+      "truck_distance_m.txt": "af494e9c57abfdfc0b691bdba683ae1ac997e686fcf64c06de4763e664b861ce",
+      "drone_distance_m.txt": "5da91e1c29d259075af2dca224a70aec45869f08f9f6988b47e9da8a7ca1c8d4"
+    },
+    "set_30": {
+      "instance.txt": "4ba1dd1917c6fd6ebebc1a3e2ad69cb67a1dbdb0c4eafffa7f88de66d27ae5fe",
+      "truck_distance_m.txt": "10ab99136591dda8588dbf5867b661d9491790cf066ad7df0885f6c13af02312",
+      "drone_distance_m.txt": "bc3d124aee649c4e90dd1f516572127ad121f688fd91caf9f77e61d7fa2eea04"
+    },
+    "set_32": {
+      "instance.txt": "a94f80eec580a43533cac2283f4da61c564f066cdb56201a610be3ea4517de81",
+      "truck_distance_m.txt": "c5f5fa06d3704b414ccfd6808db36df9e0a62e1c42fa15b039b0782188bcaa08",
+      "drone_distance_m.txt": "dde2238c85b668100783c098051e463ba1c86384893b97fb5c48be43753f751c"
+    },
+    "set_33": {
+      "instance.txt": "645cb60407478313997006f7618f16f46d9bd0b6cb407311fb3802c26c4fae06",
+      "truck_distance_m.txt": "0e0d07fdc41a192885f6604b9703158906183ef55bd8264acd1115858f98d5e9",
+      "drone_distance_m.txt": "9918b1afc6a3b5adc114514e6dfe40e7b8ee4f0f8fd430b5779333ef11cd39bb"
+    }
+  },
+  "profiles_sha256": "0c84c7ef7467d7f2a3b45202ad13134b264ebdae47da1d2fb068cacc58967e18",
+  "reconstruction_max_difference_kph": 0,
+  "description": "Whole 12-hour road curves permuted within day types by connected geometry-proxy groups; exact frozen path exposure and original instance/distance files retained; original road speeds above 60 km/h replaced by discrete uniform draws from 59.0 to 60.0 km/h",
+  "dataset_version": "v2_group_permutation",
+  "parent_profiles_sha256": "b162e430d3da5d2345bc1aa7e9b7de051575e3cbeb498833ac6ef0fd77f22d46",
+  "generation": {
+    "seed": 20261020,
+    "max_group_road_names": 12,
+    "group_centroid_radius_m": 2000,
+    "max_hourly_network_speed_range_relative": 0.04,
+    "max_window_network_speed_range_relative": 0.025,
+    "max_candidates_per_day_type": 10000,
+    "selection": "first candidate satisfying fixed traffic criteria",
+    "weights": [
+      "unique_OSM_way_length_apportioned_to_matching_rows",
+      "selected_OD_path_length_exposure"
+    ],
+    "planning_or_replay_outcomes_used": false
+  },
+  "grouping": {
+    "groups": 180,
+    "unique_road_names": 639,
+    "geometry_matched_rows": 711,
+    "geometry_missing_rows": 7,
+    "graph_edges": 1033,
+    "groups_are_connected_in_geometry_proxy": true,
+    "geometry_weight_excludes_missing_rows": true,
+    "same_normalized_road_name_never_split": true,
+    "adjacency": "shared cached OSM geometry coordinate; not verified routable connectivity"
+  },
+  "selection": [
+    {
+      "day_type": "monday",
+      "seed": 20261020,
+      "first_accepted_candidate": 2
+    },
+    {
+      "day_type": "saturday",
+      "seed": 20261021,
+      "first_accepted_candidate": 8
+    },
+    {
+      "day_type": "sunday",
+      "seed": 20261022,
+      "first_accepted_candidate": 6
+    }
+  ],
+  "independent_observed_dates": false,
+  "date_labels_are_synthetic": true,
+  "OD_model": "fixed-path length-weighted harmonic speed per hour; integrating this OD profile is not exact segment-by-segment boundary traversal",
+  "speed_cap": {
+    "unit": "km/h",
+    "maximum": 60,
+    "values_changed": 6849,
+    "previous_maximum": 119.6,
+    "source_profiles_sha256": "cdb7ed25d6b29b6a62cc9b115f511e55ce80a779203d5331ca1d779fcc9843a8",
+    "method": "Independent discrete uniform replacement for original values > 60 km/h",
+    "minimum_replacement": 59.0,
+    "step_kph": 0.1,
+    "seed": 20261223,
+    "generator": "NumPy PCG64, integers(590,601)/10, C-order mask"
+  }
+}

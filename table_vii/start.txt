@@ -1,0 +1,1 @@
+72 plans, 3000 iterations each, 100 fixed-route replays

@@ -1,0 +1,70 @@
+name: Table VII Hanoi 095
+on:
+  push:
+    branches: [codex/table-vii-095]
+    paths: [table_vii/start.txt]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        working-directory: table_vii
+        run: |
+          g++ -std=c++20 -O3 events.cpp -o solver
+          echo "matrix=$(python3 run.py plan)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vii-kit
+          path: |
+            table_vii/solver
+            table_vii/tasks.json
+            table_vii/run.py
+            table_vii/set_*.zip
+            table_vii/previous.csv.gz
+  solve:
+    needs: build
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      max-parallel: 40
+      matrix: ${{ fromJSON(needs.build.outputs.matrix) }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: vii-kit
+      - name: Optimize 3000 iterations and replay
+        env:
+          KEY: ${{ matrix.key }}
+        run: |
+          chmod +x solver
+          python3 run.py run "$KEY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vii-result-${{ matrix.key }}
+          path: raw/
+          if-no-files-found: error
+  collect:
+    runs-on: ubuntu-24.04
+    needs: solve
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: vii-kit
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: vii-result-*
+          merge-multiple: true
+          path: raw
+      - run: python3 run.py collect
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Table-VII-095-72
+          path: |
+            raw/
+            *.csv
+            tasks.json

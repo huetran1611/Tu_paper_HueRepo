@@ -1,4 +1,4 @@
-name: S5 V1 hosted 5h + 5h
+name: S5 V1 hosted 5h targeted
 on:
   push:
     branches: ['codex/s5-v1-cold']
@@ -7,7 +7,7 @@ permissions:
   contents: read
 concurrency:
   group: s5-hosted
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event.before == 'd9aa89645e6064f05d210419476adfdb3a60483f' }}
 jobs:
   plan:
     runs-on: ubuntu-24.04
@@ -26,7 +26,8 @@ jobs:
       - id: inputs
         run: |
           python result_0.95/S5/V1/validate.py
-          echo "cases=$(jq -c . result_0.95/S5/V1/cases.json)" >> "$GITHUB_OUTPUT"
+          cases=$(jq -ce 'select(length > 0 and length <= 24 and length == (unique | length))' result_0.95/S5/V1/rerun.json)
+          echo "cases=$cases" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
           repository: huetran1611/TD-PVRPD-MT
@@ -96,12 +97,10 @@ jobs:
             output/*.json
             output/cplex.log
           if-no-files-found: error
-  select:
+  summary:
     needs: [plan, phase1]
     if: ${{ !cancelled() && needs.plan.result == 'success' }}
     runs-on: ubuntu-24.04
-    outputs:
-      cases: ${{ steps.read.outputs.cases }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -112,79 +111,6 @@ jobs:
         with:
           path: raw
           pattern: p1-*
-      - id: read
-        run: python3 result_0.95/S5/V1/collect.py select
-  phase2:
-    needs: [plan, select]
-    if: ${{ !cancelled() && needs.select.result == 'success' && needs.select.outputs.cases != '[]' }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 345
-    strategy:
-      max-parallel: 20
-      fail-fast: false
-      matrix:
-        case: ${{ fromJSON(needs.select.outputs.cases) }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: /result_0.95/S5/V1/
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - uses: actions/download-artifact@v4
-        with:
-          name: p1-${{ matrix.case }}
-          path: previous
-      - uses: actions/cache/restore@v4
-        with:
-          path: ${{ runner.temp }}/cplex-runtime.tar.gz
-          key: s5-cplex222-${{ github.run_id }}
-          fail-on-cache-miss: true
-      - name: Run V1 phase 2
-        env:
-          CPLEX_STUDIO_KEY: ${{ secrets.CPLEX_STUDIO_KEY }}
-          CPLEX_STUDIO_KEY_SERVER: https://scx-cos.docloud.ibm.com/cos/query/v1/apikeys
-          CASE_ID: ${{ matrix.case }}
-          S5_PHASE: '2'
-        run: |
-          set -euo pipefail
-          mkdir output
-          cd output
-          tar -xzf "$RUNNER_TEMP/cplex-runtime.tar.gz" -C "$RUNNER_TEMP"
-          export PYTHONPATH="$RUNNER_TEMP/python"
-          export CPLEX_STUDIO_DIR222="$RUNNER_TEMP/studio"
-          if [[ -z "$CPLEX_STUDIO_KEY" ]]; then unset CPLEX_STUDIO_KEY; fi
-          group=/sys/fs/cgroup/s5
-          sudo mkdir "$group"
-          echo 10000000000 | sudo tee "$group/memory.max"
-          echo 0 | sudo tee "$group/memory.swap.max"
-          echo "$$" | sudo tee "$group/cgroup.procs"
-          exec python -u "$GITHUB_WORKSPACE/result_0.95/S5/V1/run.py" "$CASE_ID"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: p2-${{ matrix.case }}
-          overwrite: true
-          path: |
-            output/*.json
-            output/cplex.log
-          if-no-files-found: error
-  summary:
-    needs: [plan, phase1, phase2]
-    if: ${{ !cancelled() && needs.plan.result == 'success' }}
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: /result_0.95/S5/V1/
-      - uses: actions/download-artifact@v4
-        with:
-          path: raw
-          pattern: p*-*
       - id: read
         run: python3 result_0.95/S5/V1/collect.py summary
       - uses: actions/upload-artifact@v4

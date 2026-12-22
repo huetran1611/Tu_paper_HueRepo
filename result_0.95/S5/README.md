@@ -20,8 +20,8 @@ Push lên codex/s5-v1-cold chỉ chạy kiểm tra dữ liệu bằng GitHub-hos
 
 Nguồn đối chiếu là run 46258125331 trong Tu_paper_HueRepo (AMSTS) và 49106483615 trong TD-PVRPD-MT (MILP). Mã V1 dùng commit 7091667fea90b4719937ca6950f692a1a52e55a1. Thí nghiệm S5 không dùng các nghiệm và giới hạn cũ. Tất cả các lần bắt đầu lại đều chạy từ đầu. Chỉ chạy lại các job lỗi hạ tầng, giữ kết quả hợp lệ kể cả khi hết thời gian mà không tìm thấy incumbent.
 
-## GitHub-hosted 5h + 5h
+## GitHub-hosted 5h
 
-Workflow s5-v1-hosted.yml chạy khi cập nhật V1/start-hosted.txt trên nhánh codex/s5-v1-cold. CPLEX 22.2, mỗi job dùng một luồng và giới hạn bộ nhớ 10 GB. Tối đa 20 job giải song song. Phase 1 chạy cả 96 cấu hình từ đầu với seed 42, giới hạn 18.000 giây. Sau khi tất cả kết thúc, chỉ ca hết giờ có nghiệm hợp lệ được chuyển sang Phase 2. Phase 2 dùng seed 43, nhận tuyến của chính ca đó qua MIP start, tạo cây mới và chạy tối đa 18.000 giây. Hai lượt độc lập có tổng ngân sách tối đa 10 giờ. Không sử dụng nghiệm heuristic bên ngoài.
+Workflow s5-v1-hosted.yml chạy khi cập nhật V1/start-hosted.txt trên nhánh codex/s5-v1-cold. V1/rerun.json chứa các ca cần giải lại từ Chốt_MILP.xlsx sau khi replay trên data_0.95. Loại các tuyến còn hợp lệ và các ca đã giải xong trong lượt trước. Danh sách 96 ca trong cases.json chỉ dùng để kiểm tra bộ dữ liệu đầy đủ và cho workflow riêng chạy trên máy tự quản lý.
 
-Artifact p1-* và p2-* lưu kết quả, log và thông số. s5-summary lưu UB nhỏ nhất, LB lớn nhất, phase cho nghiệm tốt nhất và thời gian giải cộng dồn. Kiểm tra mục review trước khi lập bảng. Ca thiếu kết quả hoặc lỗi cần kiểm tra riêng.
+CPLEX 22.2 chạy một lần từ đầu với seed 42, tối đa 18.000 giây mỗi ca, một luồng và 10 GB bộ nhớ. Tối đa 20 ca song song. Artifact p1-* lưu kết quả, log và thông số. s5-summary tổng hợp riêng các ca trong rerun.json.

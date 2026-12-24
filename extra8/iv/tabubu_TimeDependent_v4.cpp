@@ -2758,8 +2758,13 @@ static int run_cli(int argc, char* argv[]) {
     if(!(PENALTY_TARGET_VIOLATION>0.) || !isfinite(PENALTY_TARGET_VIOLATION)) throw runtime_error("tau_v must be positive");
     search_rng.seed(CFG_RANDOM_SEED);
     srand(CFG_RANDOM_SEED);
+#ifdef IV20
+    if (!(CFG_PROCESS_TIME_LIMIT_SEC > 0.0)) throw runtime_error("Missing IV20 search limit");
+    // Defer the deadline until the comparison is done.
+#else
     if (CFG_PROCESS_TIME_LIMIT_SEC > 0.0)
         process_deadline = process_started + chrono::duration_cast<chrono::steady_clock::duration>(chrono::duration<double>(CFG_PROCESS_TIME_LIMIT_SEC));
+#endif
     if (!CFG_RESULT_JSON.empty() && CFG_NUM_INITIAL != 1)
         throw runtime_error("--result-json requires --attempts=1; run independent processes for multiple seeds");
 
@@ -2862,6 +2867,28 @@ static int run_cli(int argc, char* argv[]) {
         if (!(cin >> expected) || !is_feasible_solution(initial_solution) ||
             abs(initial_solution.total_makespan-expected)>1e-5)
             throw runtime_error("Warm-start replay failed");
+#ifdef IV20
+        // Keep construction separate from the archived incumbent and the search clock.
+        paper_incumbent.reset();
+        Solution fresh = generate_initial_solution_v3(ablation_seed + attempt);
+        const bool valid = check_solution_integrity(fresh) && is_feasible_solution(fresh)
+                           && isfinite(fresh.total_makespan);
+        const bool use_fresh = valid && fresh.total_makespan < initial_solution.total_makespan;
+        ofstream choice("choice.json");
+        choice << setprecision(17) << "{\"archive_s\":" << initial_solution.total_makespan
+               << ",\"init_feasible\":" << (valid ? "true" : "false") << ",\"init_s\":";
+        if (valid) choice << fresh.total_makespan; else choice << "null";
+        if (use_fresh) initial_solution = fresh;
+        choice << ",\"selected\":\"" << (use_fresh ? "init" : "archive")
+               << "\",\"selected_s\":" << initial_solution.total_makespan << "}\n";
+        choice.close();
+        if (!choice) throw runtime_error("Cannot record start comparison");
+        paper_incumbent.reset();
+        benchmark_time_only = true; // Time-based cooling without benchmark routing constraints.
+        process_started = chrono::steady_clock::now();
+        process_deadline = process_started + chrono::duration_cast<chrono::steady_clock::duration>(
+            chrono::duration<double>(CFG_PROCESS_TIME_LIMIT_SEC));
+#endif
         const optional<Solution> construction_best = paper_incumbent;
         vd iter_current, iter_best;
         vector<bool> current_feasibility;

@@ -1,0 +1,95 @@
+name: Table IV - AMSTS 20 min - 4 of 4
+on:
+  workflow_dispatch:
+  push:
+    paths: ['extra8/iv20/launch.txt']
+permissions:
+  contents: read
+concurrency:
+  group: table-iv20-part-4
+  cancel-in-progress: false
+jobs:
+  search:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    name: IV20 ${{ matrix.case.key }} seed ${{ matrix.slot }}
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        slot: [1, 2, 3, 4, 5]
+        case:
+          - {key: "200.10.1-q2.27-single", instance: "200.10.1"}
+          - {key: "200.10.2-q2.27-multi", instance: "200.10.2"}
+          - {key: "200.10.3-q10-single", instance: "200.10.3"}
+          - {key: "200.10.3-q5-single", instance: "200.10.3"}
+          - {key: "200.10.4-q10-multi", instance: "200.10.4"}
+          - {key: "200.10.4-q5-multi", instance: "200.10.4"}
+          - {key: "200.20.1-q2.27-single", instance: "200.20.1"}
+          - {key: "200.20.2-q2.27-multi", instance: "200.20.2"}
+          - {key: "200.20.3-q10-single", instance: "200.20.3"}
+          - {key: "200.20.3-q5-single", instance: "200.20.3"}
+          - {key: "200.20.4-q10-multi", instance: "200.20.4"}
+          - {key: "200.20.4-q5-multi", instance: "200.20.4"}
+          - {key: "200.30.1-q2.27-single", instance: "200.30.1"}
+          - {key: "200.30.2-q2.27-multi", instance: "200.30.2"}
+          - {key: "200.30.3-q10-single", instance: "200.30.3"}
+          - {key: "200.30.3-q5-single", instance: "200.30.3"}
+          - {key: "200.30.4-q10-multi", instance: "200.30.4"}
+          - {key: "200.30.4-q5-multi", instance: "200.30.4"}
+          - {key: "200.40.1-q2.27-single", instance: "200.40.1"}
+          - {key: "200.40.2-q2.27-multi", instance: "200.40.2"}
+          - {key: "200.40.3-q10-single", instance: "200.40.3"}
+          - {key: "200.40.3-q5-single", instance: "200.40.3"}
+          - {key: "200.40.4-q10-multi", instance: "200.40.4"}
+          - {key: "200.40.4-q5-multi", instance: "200.40.4"}
+          - {key: "500.10.1-q2.27-single", instance: "500.10.1"}
+          - {key: "500.10.2-q2.27-multi", instance: "500.10.2"}
+          - {key: "500.10.3-q10-single", instance: "500.10.3"}
+          - {key: "500.10.3-q5-single", instance: "500.10.3"}
+          - {key: "500.10.4-q10-multi", instance: "500.10.4"}
+          - {key: "500.10.4-q5-multi", instance: "500.10.4"}
+          - {key: "500.20.1-q2.27-single", instance: "500.20.1"}
+          - {key: "500.20.2-q2.27-multi", instance: "500.20.2"}
+          - {key: "500.20.3-q10-single", instance: "500.20.3"}
+          - {key: "500.20.3-q5-single", instance: "500.20.3"}
+          - {key: "500.20.4-q10-multi", instance: "500.20.4"}
+          - {key: "500.20.4-q5-multi", instance: "500.20.4"}
+          - {key: "500.30.1-q2.27-single", instance: "500.30.1"}
+          - {key: "500.30.2-q2.27-multi", instance: "500.30.2"}
+          - {key: "500.30.3-q10-single", instance: "500.30.3"}
+          - {key: "500.30.3-q5-single", instance: "500.30.3"}
+          - {key: "500.30.4-q10-multi", instance: "500.30.4"}
+          - {key: "500.30.4-q5-multi", instance: "500.30.4"}
+          - {key: "500.40.1-q2.27-single", instance: "500.40.1"}
+          - {key: "500.40.2-q2.27-multi", instance: "500.40.2"}
+          - {key: "500.40.3-q10-single", instance: "500.40.3"}
+          - {key: "500.40.3-q5-single", instance: "500.40.3"}
+          - {key: "500.40.4-q10-multi", instance: "500.40.4"}
+          - {key: "500.40.4-q5-multi", instance: "500.40.4"}
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      TASK_KEY: ${{ matrix.case.key }}
+      SLOT: ${{ matrix.slot }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /extra8/iv/
+            /extra8/iv20/
+            /extra8/parameters.json
+            /extra8/inputs/${{ matrix.case.instance }}.zip
+      - name: Compile AMSTS
+        run: g++ -std=c++17 -O3 -DIV20 extra8/iv/tabubu_TimeDependent_v4.cpp -o "$RUNNER_TEMP/iv20"
+      - name: Choose start and search for 1200 seconds
+        run: python3 extra8/iv20/run.py "$TASK_KEY" "$SLOT" "$RUNNER_TEMP/iv20" out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: IV20-${{ matrix.case.key }}-s${{ matrix.slot }}-a${{ github.run_attempt }}
+          path: out/
+          if-no-files-found: error
+          retention-days: 30

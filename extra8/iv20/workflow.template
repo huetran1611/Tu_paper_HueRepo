@@ -1,0 +1,48 @@
+name: Table IV - AMSTS 20 min - @PART@ of 4
+on:
+  workflow_dispatch:
+  push:
+    paths: ['extra8/iv20/launch.txt']
+permissions:
+  contents: read
+concurrency:
+  group: table-iv20-part-@PART@
+  cancel-in-progress: false
+jobs:
+  search:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    name: IV20 ${{ matrix.case.key }} seed ${{ matrix.slot }}
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        slot: [1, 2, 3, 4, 5]
+        case:
+@ROWS@
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      TASK_KEY: ${{ matrix.case.key }}
+      SLOT: ${{ matrix.slot }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /extra8/iv/
+            /extra8/iv20/
+            /extra8/parameters.json
+            /extra8/inputs/${{ matrix.case.instance }}.zip
+      - name: Compile AMSTS
+        run: g++ -std=c++17 -O3 -DIV20 extra8/iv/tabubu_TimeDependent_v4.cpp -o "$RUNNER_TEMP/iv20"
+      - name: Choose start and search for 1200 seconds
+        run: python3 extra8/iv20/run.py "$TASK_KEY" "$SLOT" "$RUNNER_TEMP/iv20" out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: IV20-${{ matrix.case.key }}-s${{ matrix.slot }}-a${{ github.run_attempt }}
+          path: out/
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,89 @@
+name: Table IV - Full AMSTS - 40 jobs x 30 min
+on:
+  push:
+    branches: [codex/table-iv-40x30]
+    paths: [extra8/iv30/launch.txt]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: table-iv-refine-40x30
+  cancel-in-progress: false
+jobs:
+  refine:
+    name: Multi-trip ${{ matrix.key }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      TASK_KEY: ${{ matrix.key }}
+    strategy:
+      fail-fast: false
+      max-parallel: 40
+      matrix:
+        include:
+          - {key: "200.10.1-q5-s101", instance: "200.10.1"}
+          - {key: "200.10.1-q5-s102", instance: "200.10.1"}
+          - {key: "200.10.1-q5-s103", instance: "200.10.1"}
+          - {key: "200.10.2-q5-s101", instance: "200.10.2"}
+          - {key: "200.10.2-q5-s102", instance: "200.10.2"}
+          - {key: "200.10.2-q5-s103", instance: "200.10.2"}
+          - {key: "200.10.3-q5-s101", instance: "200.10.3"}
+          - {key: "200.10.3-q5-s102", instance: "200.10.3"}
+          - {key: "200.10.3-q5-s103", instance: "200.10.3"}
+          - {key: "500.10.1-q5-s101", instance: "500.10.1"}
+          - {key: "500.10.1-q5-s102", instance: "500.10.1"}
+          - {key: "500.10.1-q5-s103", instance: "500.10.1"}
+          - {key: "500.10.1-q10-s101", instance: "500.10.1"}
+          - {key: "500.10.1-q10-s102", instance: "500.10.1"}
+          - {key: "500.10.2-q2.27-s101", instance: "500.10.2"}
+          - {key: "500.10.2-q2.27-s102", instance: "500.10.2"}
+          - {key: "500.10.2-q10-s101", instance: "500.10.2"}
+          - {key: "500.10.2-q10-s102", instance: "500.10.2"}
+          - {key: "500.10.2-q10-s103", instance: "500.10.2"}
+          - {key: "500.10.3-q5-s101", instance: "500.10.3"}
+          - {key: "500.10.3-q5-s102", instance: "500.10.3"}
+          - {key: "500.10.3-q5-s103", instance: "500.10.3"}
+          - {key: "500.10.3-q10-s101", instance: "500.10.3"}
+          - {key: "500.10.3-q10-s102", instance: "500.10.3"}
+          - {key: "500.10.4-q5-s101", instance: "500.10.4"}
+          - {key: "500.10.4-q5-s102", instance: "500.10.4"}
+          - {key: "500.10.4-q5-s103", instance: "500.10.4"}
+          - {key: "500.10.4-q10-s101", instance: "500.10.4"}
+          - {key: "500.10.4-q10-s102", instance: "500.10.4"}
+          - {key: "500.10.4-q10-s103", instance: "500.10.4"}
+          - {key: "500.20.1-q10-s101", instance: "500.20.1"}
+          - {key: "500.20.1-q10-s102", instance: "500.20.1"}
+          - {key: "500.20.1-q10-s103", instance: "500.20.1"}
+          - {key: "500.20.1-q10-s104", instance: "500.20.1"}
+          - {key: "500.20.2-q10-s101", instance: "500.20.2"}
+          - {key: "500.20.2-q10-s102", instance: "500.20.2"}
+          - {key: "500.20.4-q10-s101", instance: "500.20.4"}
+          - {key: "500.20.4-q10-s102", instance: "500.20.4"}
+          - {key: "500.30.2-q10-s101", instance: "500.30.2"}
+          - {key: "500.30.2-q10-s102", instance: "500.30.2"}
+    steps:
+      - name: Start job clock
+        run: echo "IV_START=$(date +%s)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /extra8/iv/
+            /extra8/iv30/
+            /extra8/parameters.json
+            /extra8/inputs/${{ matrix.instance }}.zip
+      - name: Compile Full AMSTS
+        run: g++ -std=c++17 -O3 extra8/iv/tabubu_TimeDependent_v4.cpp -o "$RUNNER_TEMP/iv-solver"
+      - name: Improve one multi-trip solution
+        run: python3 extra8/iv30/run.py "$TASK_KEY" "$RUNNER_TEMP/iv-solver" out
+      - name: Save result and log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: IV30-${{ matrix.key }}-${{ github.run_attempt }}
+          path: out/
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,86 @@
+name: Hanoi V4 60s - hv4-huetran1611-1
+on:
+  push:
+    branches: [experiment/hanoi-v4-20261225]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hv4-huetran1611-1
+  cancel-in-progress: false
+env:
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+jobs:
+  build:
+    if: github.repository == 'huetran1611/Tu_paper_HueRepo'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install -r scripts/requirements-hanoi-p2-pilot.txt
+      - run: g++ -std=c++17 -O3 Hanoi_v4/solver.cpp -o solver
+      - run: python3 -B Hanoi_v4/pack.py set_03 set_05
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kit-set_03
+          path: |
+            solver
+            set_03.zip
+            set_03.sha256
+            Hanoi_v4/run.py
+            Hanoi_v4/cases.json
+            Hanoi_v4/parameters.json
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kit-set_05
+          path: |
+            solver
+            set_05.zip
+            set_05.sha256
+            Hanoi_v4/run.py
+            Hanoi_v4/cases.json
+            Hanoi_v4/parameters.json
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 3
+  search:
+    needs: build
+    name: ${{ matrix.instance }} / ${{ matrix.group }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include: [{"instance": "set_03", "group": "P0-1-shared-b00"}, {"instance": "set_03", "group": "P0-1-shared-b05"}, {"instance": "set_03", "group": "P0-1-shared-b10"}, {"instance": "set_03", "group": "P0-1-shared-b15"}, {"instance": "set_03", "group": "P0-2-shared-b00"}, {"instance": "set_03", "group": "P0-2-shared-b05"}, {"instance": "set_03", "group": "P0-2-shared-b10"}, {"instance": "set_03", "group": "P0-2-shared-b15"}, {"instance": "set_03", "group": "P0-3-shared-b00"}, {"instance": "set_03", "group": "P0-3-shared-b05"}, {"instance": "set_03", "group": "P0-3-shared-b10"}, {"instance": "set_03", "group": "P0-3-shared-b15"}, {"instance": "set_03", "group": "P0-4-shared-b00"}, {"instance": "set_03", "group": "P0-4-shared-b05"}, {"instance": "set_03", "group": "P0-4-shared-b10"}, {"instance": "set_03", "group": "P0-4-shared-b15"}, {"instance": "set_03", "group": "P1-1-shared-b00"}, {"instance": "set_03", "group": "P1-1-shared-b05"}, {"instance": "set_03", "group": "P1-1-shared-b10"}, {"instance": "set_03", "group": "P1-1-shared-b15"}, {"instance": "set_03", "group": "P1-2-shared-b00"}, {"instance": "set_03", "group": "P1-2-shared-b05"}, {"instance": "set_03", "group": "P1-2-shared-b10"}, {"instance": "set_03", "group": "P1-2-shared-b15"}, {"instance": "set_03", "group": "P1-3-shared-b00"}, {"instance": "set_03", "group": "P1-3-shared-b05"}, {"instance": "set_03", "group": "P1-3-shared-b10"}, {"instance": "set_03", "group": "P1-3-shared-b15"}, {"instance": "set_03", "group": "P1-4-shared-b00"}, {"instance": "set_03", "group": "P1-4-shared-b05"}, {"instance": "set_03", "group": "P1-4-shared-b10"}, {"instance": "set_03", "group": "P1-4-shared-b15"}, {"instance": "set_03", "group": "P2-1-monday-b00"}, {"instance": "set_03", "group": "P2-1-monday-b05"}, {"instance": "set_03", "group": "P2-1-monday-b10"}, {"instance": "set_03", "group": "P2-1-monday-b15"}, {"instance": "set_03", "group": "P2-1-saturday-b00"}, {"instance": "set_03", "group": "P2-1-saturday-b05"}, {"instance": "set_03", "group": "P2-1-saturday-b10"}, {"instance": "set_03", "group": "P2-1-saturday-b15"}, {"instance": "set_03", "group": "P2-1-sunday-b00"}, {"instance": "set_03", "group": "P2-1-sunday-b05"}, {"instance": "set_03", "group": "P2-1-sunday-b10"}, {"instance": "set_03", "group": "P2-1-sunday-b15"}, {"instance": "set_03", "group": "P2-2-monday-b00"}, {"instance": "set_03", "group": "P2-2-monday-b05"}, {"instance": "set_03", "group": "P2-2-monday-b10"}, {"instance": "set_03", "group": "P2-2-monday-b15"}, {"instance": "set_03", "group": "P2-2-saturday-b00"}, {"instance": "set_03", "group": "P2-2-saturday-b05"}, {"instance": "set_03", "group": "P2-2-saturday-b10"}, {"instance": "set_03", "group": "P2-2-saturday-b15"}, {"instance": "set_03", "group": "P2-2-sunday-b00"}, {"instance": "set_03", "group": "P2-2-sunday-b05"}, {"instance": "set_03", "group": "P2-2-sunday-b10"}, {"instance": "set_03", "group": "P2-2-sunday-b15"}, {"instance": "set_03", "group": "P2-3-monday-b00"}, {"instance": "set_03", "group": "P2-3-monday-b05"}, {"instance": "set_03", "group": "P2-3-monday-b10"}, {"instance": "set_03", "group": "P2-3-monday-b15"}, {"instance": "set_03", "group": "P2-3-saturday-b00"}, {"instance": "set_03", "group": "P2-3-saturday-b05"}, {"instance": "set_03", "group": "P2-3-saturday-b10"}, {"instance": "set_03", "group": "P2-3-saturday-b15"}, {"instance": "set_03", "group": "P2-3-sunday-b00"}, {"instance": "set_03", "group": "P2-3-sunday-b05"}, {"instance": "set_03", "group": "P2-3-sunday-b10"}, {"instance": "set_03", "group": "P2-3-sunday-b15"}, {"instance": "set_03", "group": "P2-4-monday-b00"}, {"instance": "set_03", "group": "P2-4-monday-b05"}, {"instance": "set_03", "group": "P2-4-monday-b10"}, {"instance": "set_03", "group": "P2-4-monday-b15"}, {"instance": "set_03", "group": "P2-4-saturday-b00"}, {"instance": "set_03", "group": "P2-4-saturday-b05"}, {"instance": "set_03", "group": "P2-4-saturday-b10"}, {"instance": "set_03", "group": "P2-4-saturday-b15"}, {"instance": "set_03", "group": "P2-4-sunday-b00"}, {"instance": "set_03", "group": "P2-4-sunday-b05"}, {"instance": "set_03", "group": "P2-4-sunday-b10"}, {"instance": "set_03", "group": "P2-4-sunday-b15"}, {"instance": "set_03", "group": "PI-1-monday-b00"}, {"instance": "set_03", "group": "PI-1-saturday-b00"}, {"instance": "set_03", "group": "PI-1-sunday-b00"}, {"instance": "set_03", "group": "PI-2-monday-b00"}, {"instance": "set_03", "group": "PI-2-saturday-b00"}, {"instance": "set_03", "group": "PI-2-sunday-b00"}, {"instance": "set_03", "group": "PI-3-monday-b00"}, {"instance": "set_03", "group": "PI-3-saturday-b00"}, {"instance": "set_03", "group": "PI-3-sunday-b00"}, {"instance": "set_03", "group": "PI-4-monday-b00"}, {"instance": "set_03", "group": "PI-4-saturday-b00"}, {"instance": "set_03", "group": "PI-4-sunday-b00"}, {"instance": "set_05", "group": "P0-1-shared-b00"}, {"instance": "set_05", "group": "P0-1-shared-b05"}, {"instance": "set_05", "group": "P0-1-shared-b10"}, {"instance": "set_05", "group": "P0-1-shared-b15"}, {"instance": "set_05", "group": "P0-2-shared-b00"}, {"instance": "set_05", "group": "P0-2-shared-b05"}, {"instance": "set_05", "group": "P0-2-shared-b10"}, {"instance": "set_05", "group": "P0-2-shared-b15"}, {"instance": "set_05", "group": "P0-3-shared-b00"}, {"instance": "set_05", "group": "P0-3-shared-b05"}, {"instance": "set_05", "group": "P0-3-shared-b10"}, {"instance": "set_05", "group": "P0-3-shared-b15"}, {"instance": "set_05", "group": "P0-4-shared-b00"}, {"instance": "set_05", "group": "P0-4-shared-b05"}, {"instance": "set_05", "group": "P0-4-shared-b10"}, {"instance": "set_05", "group": "P0-4-shared-b15"}, {"instance": "set_05", "group": "P1-1-shared-b00"}, {"instance": "set_05", "group": "P1-1-shared-b05"}, {"instance": "set_05", "group": "P1-1-shared-b10"}, {"instance": "set_05", "group": "P1-1-shared-b15"}, {"instance": "set_05", "group": "P1-2-shared-b00"}, {"instance": "set_05", "group": "P1-2-shared-b05"}, {"instance": "set_05", "group": "P1-2-shared-b10"}, {"instance": "set_05", "group": "P1-2-shared-b15"}, {"instance": "set_05", "group": "P1-3-shared-b00"}, {"instance": "set_05", "group": "P1-3-shared-b05"}, {"instance": "set_05", "group": "P1-3-shared-b10"}, {"instance": "set_05", "group": "P1-3-shared-b15"}, {"instance": "set_05", "group": "P1-4-shared-b00"}, {"instance": "set_05", "group": "P1-4-shared-b05"}, {"instance": "set_05", "group": "P1-4-shared-b10"}, {"instance": "set_05", "group": "P1-4-shared-b15"}, {"instance": "set_05", "group": "P2-1-monday-b00"}, {"instance": "set_05", "group": "P2-1-monday-b05"}, {"instance": "set_05", "group": "P2-1-monday-b10"}, {"instance": "set_05", "group": "P2-1-monday-b15"}, {"instance": "set_05", "group": "P2-1-saturday-b00"}, {"instance": "set_05", "group": "P2-1-saturday-b05"}, {"instance": "set_05", "group": "P2-1-saturday-b10"}, {"instance": "set_05", "group": "P2-1-saturday-b15"}, {"instance": "set_05", "group": "P2-1-sunday-b00"}, {"instance": "set_05", "group": "P2-1-sunday-b05"}, {"instance": "set_05", "group": "P2-1-sunday-b10"}, {"instance": "set_05", "group": "P2-1-sunday-b15"}, {"instance": "set_05", "group": "P2-2-monday-b00"}, {"instance": "set_05", "group": "P2-2-monday-b05"}, {"instance": "set_05", "group": "P2-2-monday-b10"}, {"instance": "set_05", "group": "P2-2-monday-b15"}, {"instance": "set_05", "group": "P2-2-saturday-b00"}, {"instance": "set_05", "group": "P2-2-saturday-b05"}, {"instance": "set_05", "group": "P2-2-saturday-b10"}, {"instance": "set_05", "group": "P2-2-saturday-b15"}, {"instance": "set_05", "group": "P2-2-sunday-b00"}, {"instance": "set_05", "group": "P2-2-sunday-b05"}, {"instance": "set_05", "group": "P2-2-sunday-b10"}, {"instance": "set_05", "group": "P2-2-sunday-b15"}, {"instance": "set_05", "group": "P2-3-monday-b00"}, {"instance": "set_05", "group": "P2-3-monday-b05"}, {"instance": "set_05", "group": "P2-3-monday-b10"}, {"instance": "set_05", "group": "P2-3-monday-b15"}, {"instance": "set_05", "group": "P2-3-saturday-b00"}]
+    env:
+      INSTANCE: ${{ matrix.instance }}
+      KEY: ${{ matrix.instance }}-${{ matrix.group }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: kit-${{ matrix.instance }}
+      - name: Ten sequential searches with held-out replays
+        run: |
+          sha256sum -c "$INSTANCE.sha256"
+          chmod +x solver
+          python3 -u -B Hanoi_v4/run.py "$KEY" ./solver "$INSTANCE.zip" out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hv4-${{ matrix.instance }}-${{ matrix.group }}-a${{ github.run_attempt }}
+          path: out/
+          if-no-files-found: error
+          retention-days: 30

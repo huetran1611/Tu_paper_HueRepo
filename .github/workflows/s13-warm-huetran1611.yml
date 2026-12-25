@@ -1,0 +1,179 @@
+name: S13 - Top 2 x 5 seeds - huetran1611
+on:
+  push:
+    branches: ['experiment/s13-warm-20261226']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+jobs:
+  search100:
+    if: github.repository == 'huetran1611/Tu_paper_HueRepo'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    name: S13Warm ${{ matrix.key }} slot ${{ matrix.slot }}
+    strategy:
+      fail-fast: false
+      max-parallel: 40
+      matrix:
+        include:
+          - {key: "top1-100.10.1", instance: "100.10.1", slot: 1}
+          - {key: "top1-100.10.1", instance: "100.10.1", slot: 4}
+          - {key: "top2-100.10.1", instance: "100.10.1", slot: 2}
+          - {key: "top2-100.10.1", instance: "100.10.1", slot: 5}
+          - {key: "top1-100.10.2", instance: "100.10.2", slot: 3}
+          - {key: "top2-100.10.2", instance: "100.10.2", slot: 1}
+          - {key: "top2-100.10.2", instance: "100.10.2", slot: 4}
+          - {key: "top1-100.10.3", instance: "100.10.3", slot: 2}
+          - {key: "top1-100.10.3", instance: "100.10.3", slot: 5}
+          - {key: "top2-100.10.3", instance: "100.10.3", slot: 3}
+          - {key: "top1-100.10.4", instance: "100.10.4", slot: 1}
+          - {key: "top1-100.10.4", instance: "100.10.4", slot: 4}
+          - {key: "top2-100.10.4", instance: "100.10.4", slot: 2}
+          - {key: "top2-100.10.4", instance: "100.10.4", slot: 5}
+          - {key: "top1-100.20.1", instance: "100.20.1", slot: 3}
+          - {key: "top2-100.20.1", instance: "100.20.1", slot: 1}
+          - {key: "top2-100.20.1", instance: "100.20.1", slot: 4}
+          - {key: "top1-100.20.2", instance: "100.20.2", slot: 2}
+          - {key: "top1-100.20.2", instance: "100.20.2", slot: 5}
+          - {key: "top2-100.20.2", instance: "100.20.2", slot: 3}
+          - {key: "top1-100.20.3", instance: "100.20.3", slot: 1}
+          - {key: "top1-100.20.3", instance: "100.20.3", slot: 4}
+          - {key: "top2-100.20.3", instance: "100.20.3", slot: 2}
+          - {key: "top2-100.20.3", instance: "100.20.3", slot: 5}
+          - {key: "top1-100.20.4", instance: "100.20.4", slot: 3}
+          - {key: "top2-100.20.4", instance: "100.20.4", slot: 1}
+          - {key: "top2-100.20.4", instance: "100.20.4", slot: 4}
+          - {key: "top1-100.30.1", instance: "100.30.1", slot: 2}
+          - {key: "top1-100.30.1", instance: "100.30.1", slot: 5}
+          - {key: "top2-100.30.1", instance: "100.30.1", slot: 3}
+          - {key: "top1-100.30.2", instance: "100.30.2", slot: 1}
+          - {key: "top1-100.30.2", instance: "100.30.2", slot: 4}
+          - {key: "top2-100.30.2", instance: "100.30.2", slot: 2}
+          - {key: "top2-100.30.2", instance: "100.30.2", slot: 5}
+          - {key: "top1-100.30.3", instance: "100.30.3", slot: 3}
+          - {key: "top2-100.30.3", instance: "100.30.3", slot: 1}
+          - {key: "top2-100.30.3", instance: "100.30.3", slot: 4}
+          - {key: "top1-100.30.4", instance: "100.30.4", slot: 2}
+          - {key: "top1-100.30.4", instance: "100.30.4", slot: 5}
+          - {key: "top2-100.30.4", instance: "100.30.4", slot: 3}
+          - {key: "top1-100.40.1", instance: "100.40.1", slot: 1}
+          - {key: "top1-100.40.1", instance: "100.40.1", slot: 4}
+          - {key: "top2-100.40.1", instance: "100.40.1", slot: 2}
+          - {key: "top2-100.40.1", instance: "100.40.1", slot: 5}
+          - {key: "top1-100.40.2", instance: "100.40.2", slot: 3}
+          - {key: "top2-100.40.2", instance: "100.40.2", slot: 1}
+          - {key: "top2-100.40.2", instance: "100.40.2", slot: 4}
+          - {key: "top1-100.40.3", instance: "100.40.3", slot: 2}
+          - {key: "top1-100.40.3", instance: "100.40.3", slot: 5}
+          - {key: "top2-100.40.3", instance: "100.40.3", slot: 3}
+          - {key: "top1-100.40.4", instance: "100.40.4", slot: 1}
+          - {key: "top1-100.40.4", instance: "100.40.4", slot: 4}
+          - {key: "top2-100.40.4", instance: "100.40.4", slot: 2}
+          - {key: "top2-100.40.4", instance: "100.40.4", slot: 5}
+    env:
+      KEY: ${{ matrix.key }}
+      SLOT: ${{ matrix.slot }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /s13_warm/run.py
+            /s13_warm/cases.json
+            /s13_warm/parameters.json
+            /s13_warm/solver.cpp
+            /s13_warm/paper_neighborhoods.hpp
+            /s13_warm/inputs/${{ matrix.instance }}.zip
+      - name: Compile Full AMSTS V4
+        run: g++ -std=c++17 -O3 s13_warm/solver.cpp -o "$RUNNER_TEMP/s13warm"
+      - name: Warm start with 9000 iterations
+        timeout-minutes: 41
+        run: python3 -B s13_warm/run.py "$KEY" "$SLOT" "$RUNNER_TEMP/s13warm" out
+      - name: Save solution and log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: S13Warm-${{ matrix.key }}-s${{ matrix.slot }}-a${{ github.run_attempt }}
+          path: out/
+          retention-days: 30
+          if-no-files-found: error
+  search50:
+    needs: search100
+    if: ${{ !cancelled() && github.repository == 'huetran1611/Tu_paper_HueRepo' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    name: S13Warm ${{ matrix.key }} slot ${{ matrix.slot }}
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include:
+          - {key: "pair-50.10.1", instance: "50.10.1", slot: 3}
+          - {key: "pair-50.10.2", instance: "50.10.2", slot: 1}
+          - {key: "pair-50.10.2", instance: "50.10.2", slot: 4}
+          - {key: "pair-50.10.3", instance: "50.10.3", slot: 2}
+          - {key: "pair-50.10.3", instance: "50.10.3", slot: 5}
+          - {key: "pair-50.10.4", instance: "50.10.4", slot: 3}
+          - {key: "pair-50.20.1", instance: "50.20.1", slot: 1}
+          - {key: "pair-50.20.1", instance: "50.20.1", slot: 4}
+          - {key: "pair-50.20.2", instance: "50.20.2", slot: 2}
+          - {key: "pair-50.20.2", instance: "50.20.2", slot: 5}
+          - {key: "pair-50.20.3", instance: "50.20.3", slot: 3}
+          - {key: "pair-50.20.4", instance: "50.20.4", slot: 1}
+          - {key: "pair-50.20.4", instance: "50.20.4", slot: 4}
+          - {key: "pair-50.30.1", instance: "50.30.1", slot: 2}
+          - {key: "pair-50.30.1", instance: "50.30.1", slot: 5}
+          - {key: "pair-50.30.2", instance: "50.30.2", slot: 3}
+          - {key: "pair-50.30.3", instance: "50.30.3", slot: 1}
+          - {key: "pair-50.30.3", instance: "50.30.3", slot: 4}
+          - {key: "pair-50.30.4", instance: "50.30.4", slot: 2}
+          - {key: "pair-50.30.4", instance: "50.30.4", slot: 5}
+          - {key: "pair-50.40.1", instance: "50.40.1", slot: 3}
+          - {key: "pair-50.40.2", instance: "50.40.2", slot: 1}
+          - {key: "pair-50.40.2", instance: "50.40.2", slot: 4}
+          - {key: "pair-50.40.3", instance: "50.40.3", slot: 2}
+          - {key: "pair-50.40.3", instance: "50.40.3", slot: 5}
+          - {key: "pair-50.40.4", instance: "50.40.4", slot: 3}
+    env:
+      KEY: ${{ matrix.key }}
+      SLOT: ${{ matrix.slot }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /s13_warm/run.py
+            /s13_warm/cases.json
+            /s13_warm/parameters.json
+            /s13_warm/solver.cpp
+            /s13_warm/paper_neighborhoods.hpp
+            /s13_warm/inputs/${{ matrix.instance }}.zip
+      - name: Compile Full AMSTS V4
+        run: g++ -std=c++17 -O3 s13_warm/solver.cpp -o "$RUNNER_TEMP/s13warm"
+      - name: Warm start with 3600 iterations
+        timeout-minutes: 41
+        shell: bash
+        run: |
+          instance="${KEY#pair-}"
+          python3 -B s13_warm/run.py "top1-$instance" "$SLOT" "$RUNNER_TEMP/s13warm" out/top1 &
+          first=$!
+          python3 -B s13_warm/run.py "top2-$instance" "$SLOT" "$RUNNER_TEMP/s13warm" out/top2 &
+          second=$!
+          status=0
+          wait "$first" || status=1
+          wait "$second" || status=1
+          exit "$status"
+      - name: Save solution and log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: S13Warm-${{ matrix.key }}-s${{ matrix.slot }}-a${{ github.run_attempt }}
+          path: out/
+          retention-days: 30
+          if-no-files-found: error

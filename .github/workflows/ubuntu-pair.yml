@@ -1,0 +1,20 @@
+name: Ubuntu 22.04 and 26.04 runner test
+on:
+  push:
+    branches: ['codex/ubuntu-pair-095-1231']
+permissions: {}
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-26.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 2
+    steps:
+      - name: Print OS and time
+        run: |
+          date -u
+          uname -srm
+          cat /etc/os-release
+          echo "Runner OK"

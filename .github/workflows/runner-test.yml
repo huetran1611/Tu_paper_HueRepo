@@ -1,0 +1,15 @@
+name: Runner test Ubuntu 24.04
+on:
+  push:
+    branches: ['codex/runner-test-095-1231']
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Check runner
+        run: |
+          date -u
+          uname -srm
+          echo "Runner OK"
